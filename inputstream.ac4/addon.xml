@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon
+  id="inputstream.ac4"
+  version="21.0.0~alpha1"
+  name="InputStream AC-4"
+  provider-name="ferrellsl">
+  <requires>
+    <import addon="kodi.binary.global.main" minversion="2.0.0" version="2.0.2"/>
+    <import addon="kodi.binary.global.general" minversion="1.0.4" version="1.0.5"/>
+    <import addon="kodi.binary.global.filesystem" minversion="1.1.7" version="1.1.8"/>
+    <import addon="kodi.binary.instance.inputstream" minversion="3.3.0" version="3.3.0"/>
+  </requires>
+  <extension
+    point="kodi.inputstream"
+    extension=""
+    protocols=""
+    library_windx="inputstream.ac4.dll"/>
+  <extension point="xbmc.addon.metadata">
+    <platform>windx</platform>
+    <license>GPL-2.0-or-later</license>
+    <summary lang="en_GB">Plays MPEG transport streams with AC-4 audio (ATSC 3.0)</summary>
+    <description lang="en_GB">Decodes the AC-4 audio itself and gives Kodi PCM, so Kodi needs no changes. The video is passed on as it is. This is an alpha version.</description>
+    <source>https://github.com/ferrellsl/inputstream.ac4</source>
+  </extension>
+</addon>

@@ -1,0 +1,35 @@
+avformat/mpegts: take an unidentified private stream for AC-4 until proven otherwise
+
+Some tuners send AC-4 without its registration descriptor. Not part of the decoder sent to FFmpeg.
+
+--- a/libavformat/mpegts.c
++++ b/libavformat/mpegts.c
+@@ -1045,8 +1045,9 @@
+             (sti->request_probe > 0 && sti->request_probe < AVPROBE_SCORE_STREAM_RETRY / 5)) &&
+         sti->probe_packets > 0 &&
+         stream_type == STREAM_TYPE_PRIVATE_DATA) {
+-        st->codecpar->codec_type = AVMEDIA_TYPE_DATA;
+-        st->codecpar->codec_id   = AV_CODEC_ID_BIN_DATA;
++        /* some remuxers leave out the AC-4 registration descriptor */
++        st->codecpar->codec_type = pes->stream_type == 6 ? AVMEDIA_TYPE_AUDIO : AVMEDIA_TYPE_DATA;
++        st->codecpar->codec_id   = pes->stream_type == 6 ? AV_CODEC_ID_AC4 : AV_CODEC_ID_BIN_DATA;
+         sti->request_probe = AVPROBE_SCORE_STREAM_RETRY / 5;
+     }
+ 
+@@ -2319,6 +2320,16 @@
+             mpegts_find_stream_type(st, st->codecpar->codec_tag, REGD_types);
+             if (st->codecpar->codec_tag == MKTAG('B', 'S', 'S', 'D'))
+                 sti->request_probe = 50;
++            /* a private stream only guessed to be AC-4, whose registration says
++             * otherwise (e.g. STPP subtitles), is plain data again */
++            if (st->codecpar->codec_id == AV_CODEC_ID_AC4 && sti->request_probe > 0 &&
++                st->codecpar->codec_tag != MKTAG('A', 'C', '-', '4')) {
++                st->codecpar->codec_type = AVMEDIA_TYPE_DATA;
++                st->codecpar->codec_id   = AV_CODEC_ID_BIN_DATA;
++                /* probing holds back every other stream's packets, and a
++                 * subtitle stream sends one only every few seconds */
++                sti->request_probe       = 0;
++            }
+         }
+         break;
+     case STREAM_IDENTIFIER_DESCRIPTOR:

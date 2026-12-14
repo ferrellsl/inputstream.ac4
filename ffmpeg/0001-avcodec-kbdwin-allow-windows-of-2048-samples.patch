@@ -1,0 +1,25 @@
+From 896cda17a777627df557f4622379c2330c151459 Mon Sep 17 00:00:00 2001
+From: ferrellsl <ferrellsl@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 12:06:17 -0700
+Subject: [PATCH] avcodec/kbdwin: allow windows of 2048 samples
+
+The AC-4 decoder needs them.
+
+Signed-off-by: ferrellsl <ferrellsl@users.noreply.github.com>
+---
+ libavcodec/kbdwin.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libavcodec/kbdwin.h b/libavcodec/kbdwin.h
+index 4185c42..2ea35e1 100644
+--- a/libavcodec/kbdwin.h
++++ b/libavcodec/kbdwin.h
+@@ -24,7 +24,7 @@
+ /**
+  * Maximum window size for ff_kbd_window_init.
+  */
+-#define FF_KBD_WINDOW_MAX 1024
++#define FF_KBD_WINDOW_MAX 2048
+ 
+ /**
+  * Generate a Kaiser-Bessel Derived Window.
